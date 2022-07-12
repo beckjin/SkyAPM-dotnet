@@ -89,7 +89,6 @@ namespace SkyApm.Diagnostics.Grpc.Server
             try
             {
                 var response = await func();
-                var response = await func();
                 _processor.EndRequest(context);
                 return response;
             }
