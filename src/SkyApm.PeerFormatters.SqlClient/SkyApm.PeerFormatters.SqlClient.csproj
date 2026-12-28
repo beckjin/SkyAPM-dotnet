@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>$(Product) System.Data.SqlClient and Microsoft.Data.SqlClient peer formatter.</Description>
+        <AssemblyTitle>$(PackagePrefix).PeerFormatters.SqlClient</AssemblyTitle>
+        <AssemblyName>$(PackagePrefix).PeerFormatters.SqlClient</AssemblyName>
+        <PackageId>$(PackagePrefix).PeerFormatters.SqlClient</PackageId>
+        <PackageTags>SkyWalking;APM;SqlClient</PackageTags>
+        <PackageReleaseNotes>
+        </PackageReleaseNotes>
+        <RootNamespace>SkyApm.PeerFormatters.SqlClient</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SkyApm.Abstractions\SkyApm.Abstractions.csproj" />
+        <ProjectReference Include="..\SkyApm.Utilities.DependencyInjection\SkyApm.Utilities.DependencyInjection.csproj" />
+    </ItemGroup>
+</Project>

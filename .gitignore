@@ -271,3 +271,13 @@ generated-v3/
 /sample/java-integration-demo/agent
 
 .DS_Store
+
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# e2e demo runtime artifacts
+test/e2e/**/logs/
+test/e2e/**/app*.log
+test/e2e/**/actualData.yaml

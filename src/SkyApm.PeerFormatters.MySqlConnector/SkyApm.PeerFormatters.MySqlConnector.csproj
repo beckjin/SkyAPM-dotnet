@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>$(Product) MySqlConnector peer formatter.</Description>
+        <AssemblyTitle>$(PackagePrefix).PeerFormatters.MySqlConnector</AssemblyTitle>
+        <AssemblyName>$(PackagePrefix).PeerFormatters.MySqlConnector</AssemblyName>
+        <PackageId>$(PackagePrefix).PeerFormatters.MySqlConnector</PackageId>
+        <PackageTags>SkyWalking;APM;MySqlConnector</PackageTags>
+        <PackageReleaseNotes>
+        </PackageReleaseNotes>
+        <RootNamespace>SkyApm.PeerFormatters.MySqlConnector</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SkyApm.Abstractions\SkyApm.Abstractions.csproj" />
+        <ProjectReference Include="..\SkyApm.Utilities.DependencyInjection\SkyApm.Utilities.DependencyInjection.csproj" />
+    </ItemGroup>
+</Project>

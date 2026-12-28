@@ -17,30 +17,30 @@
  */
 
 using System;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using SkyApm.Config;
 using SkyApm.Logging;
+using SkyApm.Transport.Grpc.Common;
 using SkyWalking.NetworkProtocol.V3;
 
 namespace SkyApm.Transport.Grpc.V8
 {
     internal class CLRStatsReporter : ICLRStatsReporter
     {
-        private readonly ConnectionManager _connectionManager;
         private readonly ILogger _logger;
-        private readonly GrpcConfig _config;
-        private readonly IRuntimeEnvironment _runtimeEnvironment;
+        private readonly ConnectionManager _connectionManager;
         private readonly InstrumentConfig _instrumentConfig;
+        private readonly GrpcConfig _config;
 
         public CLRStatsReporter(ConnectionManager connectionManager, ILoggerFactory loggerFactory,
             IConfigAccessor configAccessor, IRuntimeEnvironment runtimeEnvironment)
         {
-            _connectionManager = connectionManager;
             _logger = loggerFactory.CreateLogger(typeof(CLRStatsReporter));
-            _config = configAccessor.Get<GrpcConfig>();
-            _runtimeEnvironment = runtimeEnvironment;
+            _connectionManager = connectionManager;
             _instrumentConfig = configAccessor.Get<InstrumentConfig>();
+            _config = configAccessor.Get<GrpcConfig>();
         }
 
         public async Task ReportAsync(CLRStatsRequest statsRequest,
@@ -57,7 +57,7 @@ namespace SkyApm.Transport.Grpc.V8
             {
                 var request = new CLRMetricCollection
                 {
-                    Service = _instrumentConfig.ServiceName ?? _instrumentConfig.ApplicationCode,
+                    Service = _instrumentConfig.ServiceName,
                     ServiceInstance = _instrumentConfig.ServiceInstanceName,
                 };
                 var metric = new CLRMetric

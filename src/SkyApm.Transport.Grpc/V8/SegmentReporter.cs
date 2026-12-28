@@ -16,30 +16,32 @@
  *
  */
 
+using SkyApm.Common;
+using SkyApm.Config;
+using SkyApm.Logging;
+using SkyApm.Transport.Grpc.Common;
+using SkyWalking.NetworkProtocol.V3;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using SkyApm.Config;
-using SkyApm.Logging;
-using SkyWalking.NetworkProtocol.V3;
-using SkyApm.Transport.Grpc.Common;
 
 namespace SkyApm.Transport.Grpc.V8
 {
     internal class SegmentReporter : ISegmentReporter
     {
-        private readonly ConnectionManager _connectionManager;
         private readonly ILogger _logger;
+        private readonly ConnectionManager _connectionManager;
         private readonly GrpcConfig _config;
 
-        public SegmentReporter(ConnectionManager connectionManager, IConfigAccessor configAccessor,
-            ILoggerFactory loggerFactory)
+        public SegmentReporter(ConnectionManager connectionManager, ILoggerFactory loggerFactory,
+            IConfigAccessor configAccessor)
         {
+            _logger = loggerFactory.CreateLogger(typeof(SegmentReporter));
             _connectionManager = connectionManager;
             _config = configAccessor.Get<GrpcConfig>();
-            _logger = loggerFactory.CreateLogger(typeof(SegmentReporter));
         }
 
         public async Task ReportAsync(IReadOnlyCollection<SegmentRequest> segmentRequests,
@@ -60,7 +62,9 @@ namespace SkyApm.Transport.Grpc.V8
                     client.collect(_config.GetMeta(), _config.GetReportTimeout(), cancellationToken))
                 {
                     foreach (var segment in segmentRequests)
+                    {
                         await asyncClientStreamingCall.RequestStream.WriteAsync(SegmentV8Helpers.Map(segment));
+                    }
                     await asyncClientStreamingCall.RequestStream.CompleteAsync();
                     await asyncClientStreamingCall.ResponseAsync;
                 }

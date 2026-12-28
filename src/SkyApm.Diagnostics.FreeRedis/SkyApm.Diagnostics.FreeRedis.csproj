@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>$(PackagePrefix).Diagnostics.FreeRedis</AssemblyName>
+        <PackageId>$(PackagePrefix).Diagnostics.FreeRedis</PackageId>
+        <PackageTags>SkyWalking;APM;Diagnostics;FreeRedis</PackageTags>
+        <Description>SkyApm.Diagnostics.FreeRedis notifies of FreeRedis requests.</Description>
+        <RootNamespace>SkyApm.Diagnostics.FreeRedis</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FreeRedis" Version="1.0.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SkyApm.Utilities.DependencyInjection\SkyApm.Utilities.DependencyInjection.csproj" />
+    </ItemGroup>
+</Project>
